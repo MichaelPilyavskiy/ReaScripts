@@ -1,14 +1,10 @@
 -- @description ImportSessionData
--- @version 3.25
+-- @version 3.26
 -- @author MPL
 -- @website http://forum.cockos.com/showthread.php?t=233358
 -- @about This script allow to import tracks, items, FX etc from defined RPP project file
 -- @changelog
---    # Item/Copy file: improve logic around
---    # Item/Copy file: make sure file actually copied before modifying file path
---    # Item/Copy file: allow only letters and digits in input directory
---    + Settings/Item/Auto-convert relative path to absolute: add check to settings (enabled by default)
---    + Settings/Item/Auto-convert relative path to absolute: fix freezed items
+--    # fix missed SHOWINMIX
 
 
 
@@ -3019,7 +3015,13 @@
           DATA.srcproj.TRACK[tr_idx].NAME = name
           local PEAKCOL = DATA.srcproj.TRACK[tr_idx].PEAKCOL[1] 
           DATA.srcproj.TRACK[tr_idx].PEAKCOL = PEAKCOL
-          if not (DATA.srcproj.TRACK[tr_idx].SHOWINMIX and DATA.srcproj.TRACK[tr_idx].SHOWINMIX[4]) then DATA.srcproj.TRACK[tr_idx].SHOWINMIX[4]= 1 end
+          if not (
+            DATA.srcproj.TRACK[tr_idx].SHOWINMIX and 
+            DATA.srcproj.TRACK[tr_idx].SHOWINMIX[4]) then 
+            local def = {1,0.6,0.5,1,0.5,0,0,0,0}
+            if not DATA.srcproj.TRACK[tr_idx].SHOWINMIX then DATA.srcproj.TRACK[tr_idx].SHOWINMIX = def end
+            DATA.srcproj.TRACK[tr_idx].SHOWINMIX[4]= 1 
+          end
           
         -- handle folder level
           local cur_fold_state = DATA.srcproj.TRACK[tr_idx].ISBUS[2] or 0
