@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<index version="1" commit="798fc8c81154a4a34bb7c69f8fba22ad143ab511" name="MPL Scripts">
+<index version="1" commit="8d6d6f47d24872853cdea579047f28caf7115a68" name="MPL Scripts">
   <category name="Automation Items">
     <reapack name="mpl_Convert selected envelope points to automation item.lua" type="script" desc="Convert selected envelope points to automation item">
       <metadata>
@@ -13341,6 +13341,10 @@ various fixes]]></changelog>
 + Settings/Item/Auto-convert relative path to absolute: add check to settings (enabled by default)
 + Settings/Item/Auto-convert relative path to absolute: fix freezed items]]></changelog>
         <source main="main">https://github.com/MichaelPilyavskiy/ReaScripts/raw/89561d6948354c423f89cccac8fee715646742a6/Various/mpl_ImportSessionData.lua</source>
+      </version>
+      <version name="3.26" author="MPL" time="2026-11-29T13:05:18Z">
+        <changelog><![CDATA[# fix missed SHOWINMIX]]></changelog>
+        <source main="main">https://github.com/MichaelPilyavskiy/ReaScripts/raw/8d6d6f47d24872853cdea579047f28caf7115a68/Various/mpl_ImportSessionData.lua</source>
       </version>
     </reapack>
     <reapack name="mpl_InteractiveToolbar.lua" type="script" desc="InteractiveToolbar">
